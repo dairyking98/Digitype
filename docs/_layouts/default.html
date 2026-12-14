@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+{%- comment %} The look comes from leonardchau.com: its style file and header picture are loaded from there, so a change there shows here too. {% endcomment %}
+{%- assign home = "https://leonardchau.com" %}
+{%- assign menu = "/|Digitype,/app/|Try it,/preparing-samples.html|Preparing samples,/user-guide.html|User guide,/how-it-works.html|How it works,/settings.html|Settings" | split: "," %}
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == "/" %}{{ page.title }}{% else %}{{ page.title }} - Digitype{% endif %}</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+<meta property="og:image" content="{{ '/assets/results.jpg' | absolute_url }}">
+<link rel="stylesheet" href="{{ home }}/assets/css/main.css">
+<style>
+#m h1{font:bold 18px/1.25 Georgia,"Times New Roman",serif;color:#b01c1c;margin:4px 0 6px}
+#m .shot{margin:10px 0 14px;font-size:10px;color:#555}
+#m .shot img{display:block;border:1px solid #999;width:720px}
+#m td.t{white-space:nowrap}
+@media (max-width:640px){#m h1{font-size:21px}#m .shot{font-size:14px}}
+</style>
+</head>
+<body>
+<div id="hd"><a href="{{ home }}/"><picture><source media="(max-width:640px)" srcset="{{ home }}/assets/img/site/header-phone.jpg"><img src="{{ home }}/assets/img/site/header.jpg" width="1100" height="118" alt="Leonard's Workshop"></picture></a></div>
+<div id="nav">
+{%- for i in menu -%}{%- assign n = i | split: "|" -%}
+{%- if n[0] == page.url -%}<b>{{ n[1] }}</b>{%- else -%}<a href="{{ n[0] | relative_url }}">{{ n[1] }}</a>{%- endif -%}
+{%- endfor -%}
+</div>
+<table id="lay"><tr><td id="m">
+{{ content }}
+</td><td id="s">
+<div class="bar">Digitype</div><div class="bx">Turns scans of typewriter type samples into fonts you can install. Free, and it runs on your own computer.<br><a href="{{ '/app/' | relative_url }}">Try it in your browser</a><br><a href="https://github.com/dairyking98/Digitype">Source on GitHub</a></div>
+<div class="bar">Leonard's Workshop</div><div class="bx"><a href="{{ home }}/">Home</a><br><a href="{{ home }}/collections/typewriters/">Typewriters</a><br><a href="{{ home }}/projects/type-elements/typefaces/">Fonts</a><br><a href="{{ home }}/projects/">Projects</a><br><a href="{{ home }}/about/">About</a></div>
+<div class="bar">My other sites</div><div class="bx"><a href="https://type-elements.leonardchau.com/">Type Elements</a><br><a href="{{ home }}/typewriters-patents/">Typewriters &amp; Patents</a></div>
+</td></tr></table>
+<div id="ft">Digitype is part of <a href="{{ home }}/">Leonard's Workshop</a></div>
+</body>
+</html>

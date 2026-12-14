@@ -1,11 +1,15 @@
 title: Digitype
 description: Digitize typefaces - turn scans of typewriter type samples into clean, installable fonts.
-theme: jekyll-theme-primer
+url: https://leonardchau.com
+baseurl: /Digitype
 plugins:
   - jekyll-relative-links
   - jekyll-optional-front-matter
   - jekyll-titles-from-headings
 relative_links:
   enabled: true
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
 exclude:
   - assets/*.psd

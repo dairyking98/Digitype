@@ -52,6 +52,7 @@ def main():
     html = html.replace("</head>", STYLE + "</head>")
     html = html.replace("<body>", "<body>" + BOOT, 1)
     # paths on this computer can't be read from a web page: offer the project download instead
+    html = html.replace('<b class="brand">Digitype</b>', '<a href="../" title="About Digitype"><b class="brand">Digitype</b></a>', 1)
     html = html.replace('<details class="add">', '<p class="muted static-note">Project: <span id="static-where"></span> · '
                         '<a href="api/export" download>Download project (.zip)</a> · '
                         '<a href="#" id="static-open">Open project (.zip)…</a><input id="static-zip" type="file" accept=".zip" hidden></p>\n    <details class="add" hidden>')
